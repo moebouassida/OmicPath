@@ -1,0 +1,51 @@
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ── Environments ──────────────────────────────────────────────────────────────
+venv/
+.venv/
+.env
+*.env
+
+# ── Patient data — NEVER commit ───────────────────────────────────────────────
+data/svs/
+data/wsi_features/
+data/rna/raw/
+data/rna/TCGA-BRCA*
+data/rna/processed/
+data/rna/survival.csv
+*.probemap
+*.xena
+*.svs
+*.ndpi
+*.tiff
+*.tif
+*.h5
+*.hdf5
+
+# ── Model weights — mount at runtime, store on HF Hub ─────────────────────────
+checkpoints/*.pt
+checkpoints/*.pth
+checkpoints/*.bin
+
+# ── Logs & results ────────────────────────────────────────────────────────────
+logs/
+results/
+wandb/
+
+# ── IDE ───────────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+
+# ── OS ────────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db

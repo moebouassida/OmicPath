@@ -1,0 +1,57 @@
+[
+  {
+    "fold": 0,
+    "median_risk": -0.385,
+    "mean_risk": -0.4271540291262136,
+    "std_risk": 2.147186689331532,
+    "platt_a": 0.26474112272262573,
+    "platt_b": -2.1339111328125,
+    "optimal_cutoff": 0.46845510204081625,
+    "high_risk_5yr_mortality": 0.2028985507246377,
+    "low_risk_5yr_mortality": 0.058394160583941604
+  },
+  {
+    "fold": 1,
+    "median_risk": -1.4184999999999999,
+    "mean_risk": -1.0614690776699032,
+    "std_risk": 1.314743781412832,
+    "platt_a": 0.2615092694759369,
+    "platt_b": -2.000354051589966,
+    "optimal_cutoff": -0.2436755102040814,
+    "high_risk_5yr_mortality": 0.15384615384615385,
+    "low_risk_5yr_mortality": 0.07792207792207792
+  },
+  {
+    "fold": 2,
+    "median_risk": -3.998,
+    "mean_risk": -3.3847224271844656,
+    "std_risk": 2.0263277896997915,
+    "platt_a": 0.3245098888874054,
+    "platt_b": -1.2639051675796509,
+    "optimal_cutoff": -2.6763469387755143,
+    "high_risk_5yr_mortality": 0.24074074074074073,
+    "low_risk_5yr_mortality": 0.05263157894736842
+  },
+  {
+    "fold": 3,
+    "median_risk": -5.916,
+    "mean_risk": -4.945239805825243,
+    "std_risk": 2.263696064942225,
+    "platt_a": 0.24881422519683838,
+    "platt_b": -1.2581160068511963,
+    "optimal_cutoff": -2.803,
+    "high_risk_5yr_mortality": 0.21428571428571427,
+    "low_risk_5yr_mortality": 0.054878048780487805
+  },
+  {
+    "fold": 4,
+    "median_risk": -0.6049500000000001,
+    "mean_risk": -0.5220504126213591,
+    "std_risk": 0.8187975165418473,
+    "platt_a": 0.48538169264793396,
+    "platt_b": -2.433117628097534,
+    "optimal_cutoff": 0.043723469387755176,
+    "high_risk_5yr_mortality": 0.1346153846153846,
+    "low_risk_5yr_mortality": 0.045454545454545456
+  }
+]

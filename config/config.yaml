@@ -1,0 +1,37 @@
+data:
+  survival_csv : data/rna/survival.csv
+  pathway_csv  : data/rna/processed/pathway_activity.csv
+  wsi_dir      : data/wsi_features
+  max_patches  : 2048
+
+model:
+  wsi:
+    input_dim    : 1536
+    hidden_dim   : 512
+    attention_dim: 256
+    dropout      : 0.25
+  rna:
+    n_pathways       : 50
+    pathway_embed_dim: 128
+    hidden_dim       : 512
+    dropout          : 0.25
+  fusion:
+    embed_dim: 512
+    n_heads  : 8
+    n_layers : 2
+    ff_dim   : 1024
+    dropout  : 0.10
+  heads:
+    survival_dim : 256
+    pam50_classes: 5
+    tp53_classes : 2
+    dropout      : 0.25
+
+training:
+  lr              : 2.0e-4
+  weight_decay    : 1.0e-5
+  mixed_precision : true
+  loss_weights:
+    survival: 1.0
+    pam50   : 0.5
+    tp53    : 0.3

@@ -1,0 +1,8 @@
+{
+  "type": "ensemble_mean",
+  "n_folds": 5,
+  "median_risk": -2.4644900000000005,
+  "platt_a": 0.31699123978614807,
+  "platt_b": -1.8178807973861695,
+  "optimal_cutoff": -1.042168775510205
+}
