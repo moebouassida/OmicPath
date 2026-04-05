@@ -95,6 +95,7 @@ _uni2h = None
 # ── Audit log ─────────────────────────────────────────────────────────────────
 def _s3_client():
     import boto3
+
     return boto3.client("s3", region_name=AWS_REGION)
 
 

@@ -64,6 +64,14 @@ python hf_spaces_app.py
 
 **Outputs:** Risk group + 5-year mortality · PAM50 subtype · TP53 status · Attention heatmap · LLM clinical report
 
+| Input | Results |
+|-------|---------|
+| ![Input form](assets/demo_input.png) | ![Results](assets/demo_results.png) |
+
+| Attention Heatmap | Clinical Report |
+|-------------------|-----------------|
+| ![Heatmap](assets/demo_heatmap.png) | ![Report](assets/demo_report.png) |
+
 ---
 
 ## Installation
@@ -138,7 +146,7 @@ omicpath/
 │   ├── app.py              # FastAPI server
 │   ├── predict.py          # Inference pipeline
 │   ├── train.py            # Training loop
-│   ├── explainer.py        # LLM clinical report (Groq/OpenRouter)
+│   ├── explainer.py        # LLM clinical report (OpenRouter)
 │   ├── losses.py           # MultiTask + Cox PH loss
 │   ├── metrics.py          # C-index, AUROC, accuracy
 │   ├── dataset.py          # TCGA-BRCA loader
@@ -160,10 +168,7 @@ omicpath/
 |----------|---------|-------------|
 | `OPENROUTER_API_KEY` | **required** | OpenRouter API key (get one at [openrouter.ai/keys](https://openrouter.ai/keys)) |
 | `HUGGING_FACE_HUB_TOKEN` | optional | Required only for `.svs` uploads (downloads UNI2-h on first use). Not needed for `.h5` inference. |
-| `LLM_BACKEND` | `openrouter` | LLM backend: `openrouter`, `claude`, or `groq` |
-| `LLM_MODEL` | `anthropic/claude-sonnet-4-5` | Model name for the chosen backend |
-| `ANTHROPIC_API_KEY` | — | Anthropic key (only if `LLM_BACKEND=claude`) |
-| `GROQ_API_KEY` | — | Groq key (only if `LLM_BACKEND=groq`) |
+| `LLM_MODEL` | `anthropic/claude-sonnet-4-5` | Any model available on OpenRouter |
 | `S3_ENABLED` | `false` | Enable S3 audit logging |
 | `AWS_ACCESS_KEY_ID` | — | AWS credentials |
 | `AWS_SECRET_ACCESS_KEY` | — | AWS credentials |

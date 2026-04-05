@@ -164,7 +164,9 @@ class Explainer:
             logger.error(f"Ollama call failed: {e}")
             return ""
 
-    def _call_claude(self, prompt: str, system: str = "", max_tokens: int = 1024) -> str:
+    def _call_claude(
+        self, prompt: str, system: str = "", max_tokens: int = 1024
+    ) -> str:
         """Call Anthropic Claude API."""
         try:
             import anthropic
@@ -206,7 +208,9 @@ class Explainer:
             logger.error(f"Groq call failed: {e}")
             return ""
 
-    def _call_openrouter(self, prompt: str, system: str = "", max_tokens: int = 1024) -> str:
+    def _call_openrouter(
+        self, prompt: str, system: str = "", max_tokens: int = 1024
+    ) -> str:
         """Call OpenRouter API (OpenAI-compatible endpoint)."""
         import requests
 

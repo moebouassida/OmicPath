@@ -18,10 +18,9 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir --upgrade pip \
  && pip install --no-cache-dir -r requirements.txt \
  && pip install --no-cache-dir \
-    anthropic \
-    groq \
     openslide-python \
-    "medical-ai-middleware[all] @ git+https://github.com/moebouassida/medical-ai-middleware.git"
+    "medical-ai-middleware[all] @ git+https://github.com/moebouassida/medical-ai-middleware.git" \
+ && pip install --no-cache-dir --no-deps histoprep==2.0.5
 
 
 # Stage 2 — runtime
@@ -32,7 +31,7 @@ WORKDIR /app
 # Runtime system deps only
 RUN apt-get update && apt-get install -y --no-install-recommends \
     libopenslide0 \
-    libhdf5-103 \
+    libhdf5-310 \
     && rm -rf /var/lib/apt/lists/*
 
 # Copy installed packages from builder
@@ -70,4 +69,4 @@ EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=10s --start-period=60s --retries=3 \
     CMD python -c "import requests; requests.get('http://localhost:8000/health').raise_for_status()"
 
-CMD uvicorn src.api:app --host 0.0.0.0 --port $PORT --workers 1
+CMD uvicorn src.app:app --host 0.0.0.0 --port $PORT --workers 1
