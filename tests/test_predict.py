@@ -38,14 +38,14 @@ def fake_rna_csv(tmp_path):
 class TestLoadWSIFeatures:
     def test_output_shape(self, fake_h5, device):
         from src.predict import load_wsi_features
-        patches, mask = load_wsi_features(fake_h5, max_patches=256, device=device)
+        patches, mask, _ = load_wsi_features(fake_h5, max_patches=256, device=device)
         assert patches.shape == (1, 256, 1536)
         assert mask.shape    == (1, 256)
 
     def test_padding_when_fewer_patches(self, fake_h5, device):
         """300 patches in file, requesting 512 → should pad."""
         from src.predict import load_wsi_features
-        patches, mask = load_wsi_features(fake_h5, max_patches=512, device=device)
+        patches, mask, _ = load_wsi_features(fake_h5, max_patches=512, device=device)
         assert patches.shape == (1, 512, 1536)
         # First 300 patches are real
         assert mask[0, :300].all()
@@ -54,13 +54,13 @@ class TestLoadWSIFeatures:
     def test_truncation_when_more_patches(self, fake_h5, device):
         """300 patches in file, requesting 128 → should truncate."""
         from src.predict import load_wsi_features
-        patches, mask = load_wsi_features(fake_h5, max_patches=128, device=device)
+        patches, mask, _ = load_wsi_features(fake_h5, max_patches=128, device=device)
         assert patches.shape == (1, 128, 1536)
         assert mask.all()   # all patches are real (truncated)
 
     def test_mask_dtype(self, fake_h5, device):
         from src.predict import load_wsi_features
-        _, mask = load_wsi_features(fake_h5, max_patches=256, device=device)
+        _, mask, _ = load_wsi_features(fake_h5, max_patches=256, device=device)
         assert mask.dtype == torch.bool
 
 
